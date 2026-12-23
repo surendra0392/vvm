@@ -36,8 +36,10 @@ return new class extends Migration
         });
 
         if (DB::connection()->getDriverName() === 'mysql') {
+            $version = (string) (data_get(DB::selectOne('SELECT VERSION() AS version'), 'version') ?? '');
+            $dropKeyword = str_contains(strtolower($version), 'mariadb') ? 'DROP CONSTRAINT' : 'DROP CHECK';
             DB::statement("ALTER TABLE `seo_metadata` ADD CONSTRAINT `seo_metadata_check_7` CHECK (`robots_mode` IN ('inherit', 'index', 'noindex'))");
-            DB::statement('ALTER TABLE `settings` DROP CHECK `settings_check_9`');
+            DB::statement("ALTER TABLE `settings` {$dropKeyword} `settings_check_9`");
             DB::statement("ALTER TABLE `settings` ADD CONSTRAINT `settings_check_9` CHECK (`group` IN ('company', 'branding', 'social_media', 'website', 'seo', 'enquiries', 'analytics', 'privacy', 'system'))");
         }
     }
@@ -45,8 +47,10 @@ return new class extends Migration
     public function down(): void
     {
         if (DB::connection()->getDriverName() === 'mysql') {
-            DB::statement('ALTER TABLE `seo_metadata` DROP CHECK `seo_metadata_check_7`');
-            DB::statement('ALTER TABLE `settings` DROP CHECK `settings_check_9`');
+            $version = (string) (data_get(DB::selectOne('SELECT VERSION() AS version'), 'version') ?? '');
+            $dropKeyword = str_contains(strtolower($version), 'mariadb') ? 'DROP CONSTRAINT' : 'DROP CHECK';
+            DB::statement("ALTER TABLE `seo_metadata` {$dropKeyword} `seo_metadata_check_7`");
+            DB::statement("ALTER TABLE `settings` {$dropKeyword} `settings_check_9`");
             DB::statement("ALTER TABLE `settings` ADD CONSTRAINT `settings_check_9` CHECK (`group` IN ('company', 'branding', 'social_media', 'website', 'seo', 'enquiries', 'analytics'))");
         }
 

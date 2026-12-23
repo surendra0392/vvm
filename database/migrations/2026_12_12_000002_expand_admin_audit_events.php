@@ -50,7 +50,10 @@ return new class extends Migration
             return;
         }
 
+        $version = (string) (data_get(DB::selectOne('SELECT VERSION() AS version'), 'version') ?? '');
+        $dropKeyword = str_contains(strtolower($version), 'mariadb') ? 'DROP CONSTRAINT' : 'DROP CHECK';
         $events = implode(', ', array_map(fn (string $event) => "'".$event."'", $events));
-        DB::statement("ALTER TABLE activity_logs DROP CHECK activity_logs_check_11, ADD CONSTRAINT activity_logs_check_11 CHECK (event IN ($events))");
+        DB::statement("ALTER TABLE activity_logs {$dropKeyword} activity_logs_check_11");
+        DB::statement("ALTER TABLE activity_logs ADD CONSTRAINT activity_logs_check_11 CHECK (event IN ($events))");
     }
 };

@@ -121,7 +121,9 @@ return new class extends Migration
         Schema::dropIfExists('admin_notifications');
 
         if (DB::connection()->getDriverName() === 'mysql') {
-            DB::statement('ALTER TABLE `media_assets` DROP CHECK `media_assets_check_conversion`');
+            $version = (string) (data_get(DB::selectOne('SELECT VERSION() AS version'), 'version') ?? '');
+            $dropKeyword = str_contains(strtolower($version), 'mariadb') ? 'DROP CONSTRAINT' : 'DROP CHECK';
+            DB::statement("ALTER TABLE `media_assets` {$dropKeyword} `media_assets_check_conversion`");
         }
 
         Schema::table('media_assets', function (Blueprint $table): void {
