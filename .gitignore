@@ -13,6 +13,8 @@
 /resources/js/wayfinder
 /vendor
 /.ag-kit-backups
+/tests
+/resources/js/tests
 .DS_Store
 .env
 .env.*
