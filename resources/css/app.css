@@ -205,7 +205,6 @@
 @layer base {
     html {
         scroll-padding-top: var(--public-header-height-compact);
-        scroll-behavior: smooth;
     }
 
     body {
