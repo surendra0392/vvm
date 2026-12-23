@@ -151,6 +151,8 @@ it('emits accurate non-upscaled srcset descriptors for public media and excludes
 });
 
 it('serves the development-only design system showcase in testing with noindex headers and blocks it with 404 in production', function () {
+    config()->set('site.enable_design_showcase', true);
+
     $this->get('/dev/design-system')
         ->assertOk()
         ->assertHeader('X-Robots-Tag', 'noindex, nofollow')

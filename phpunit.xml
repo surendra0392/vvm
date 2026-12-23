@@ -19,7 +19,9 @@
     </source>
     <php>
         <env name="APP_ENV" value="testing"/>
-        <env name="VVM_SEED_LIVE_WEBSITE" value="false"/>
+        <env name="VVM_SEED_LIVE_WEBSITE" value="false" force="true"/>
+        <env name="VVM_DESIGN_SHOWCASE" value="true" force="true"/>
+        <server name="VVM_DESIGN_SHOWCASE" value="true" force="true"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>
