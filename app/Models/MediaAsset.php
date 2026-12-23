@@ -131,9 +131,15 @@ class MediaAsset extends Model implements HasMedia
         $this->addMediaCollection('public_delivery')->useDisk($publicDisk)->singleFile();
     }
 
+    public static bool $skipOriginalConversions = false;
+
     public function registerMediaConversions(?Media $media = null): void
     {
         if ($media !== null && ! str_starts_with((string) $media->mime_type, 'image/')) {
+            return;
+        }
+
+        if (self::$skipOriginalConversions) {
             return;
         }
 

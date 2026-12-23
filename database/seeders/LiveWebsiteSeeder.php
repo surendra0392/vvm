@@ -252,7 +252,11 @@ class LiveWebsiteSeeder extends Seeder
             ->whereIn('asset_key', self::PUBLIC_ASSET_KEYS)
             ->get();
 
+        $total = $assets->count();
+        $index = 0;
+
         foreach ($assets as $asset) {
+            $index++;
             $original = $asset->getFirstMedia('original');
             $hasOriginalFile = $original !== null && is_file($original->getPath());
 
@@ -263,12 +267,20 @@ class LiveWebsiteSeeder extends Seeder
                 }
 
                 try {
+                    if ($this->command !== null) {
+                        $this->command->getOutput()->writeln("  [{$index}/{$total}] Importing {$asset->asset_key}");
+                    }
                     $dimensions = @getimagesize($bundledPath);
                     $asset->clearMediaCollection('original');
-                    $asset->addMedia($bundledPath)
-                        ->preservingOriginal()
-                        ->usingFileName($asset->asset_key.'.webp')
-                        ->toMediaCollection('original', $privateDisk);
+                    MediaAsset::$skipOriginalConversions = true;
+                    try {
+                        $asset->addMedia($bundledPath)
+                            ->preservingOriginal()
+                            ->usingFileName($asset->asset_key.'.webp')
+                            ->toMediaCollection('original', $privateDisk);
+                    } finally {
+                        MediaAsset::$skipOriginalConversions = false;
+                    }
 
                     $asset->update([
                         'mime_type' => 'image/webp',
@@ -306,6 +318,9 @@ class LiveWebsiteSeeder extends Seeder
 
             $delivery = $asset->getFirstMedia('public_delivery');
             if ($delivery === null || ! is_file($delivery->getPath())) {
+                if ($this->command !== null) {
+                    $this->command->getOutput()->writeln("  [{$index}/{$total}] Publishing {$asset->asset_key}");
+                }
                 $mediaService->publishDeliveryCopy($asset);
             }
         }
