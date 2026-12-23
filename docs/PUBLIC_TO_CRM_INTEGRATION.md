@@ -1,0 +1,11 @@
+# Public-to-CRM Integration & Admin Workflows (Phase 09O)
+
+Every committed public enquiry flows directly into the Phase 09I internal CRM without separate staging tables:
+- **Inbox & Search (`/admin/enquiries`)**: Shows `enquiry_reference`, type, contact details (nullable-email safe), company, primary service, industry, pipeline status, priority, assignee, and operational counts.
+- **Enquiry Detail (`/admin/enquiries/{enquiry}`)**: Enhanced in [`EnquiryDetailController.php`](../app/Http/Controllers/Admin/EnquiryDetailController.php) and [`show.tsx`](../resources/js/pages/admin/enquiries/show.tsx) to surface:
+  - Lead Qualification & Attribution (contact method, city, multi-service badges with `(Primary)` marker, industry, indicative INR budget range/min-max, timeline/target start date, project objectives, linked published portfolio project/campaign context, UTM parameters, and privacy consent evidence).
+  - Dedicated **Film Promotion Specifications (Private CRM Lead)** panel for `film_promotion` leads (film/working title, production house, language, genre, production status, release type, release date, promotional start date, target audience, promotional stages, and deliverables checklist).
+  - **Email Notification Outbox** status list (`queued`, `sent`, `failed`, `skipped`, attempts, error summary) with RBAC-gated **Retry** action (`enquiries.update`).
+  - Full **Status History** and **Assignment History** timelines alongside Internal Notes, Communication Log, Follow-ups, Proposals, Private Document Attachments, and idempotent Private Client / Draft Film Campaign Conversion.
+- **CRM Overview Dashboard (`/admin/crm`)**: Updated via [`CrmDashboardController.php`](../app/Http/Controllers/Admin/CrmDashboardController.php) and [`dashboard.tsx`](../resources/js/pages/admin/crm/dashboard.tsx) with database-driven counts for `total_enquiries`, `new_enquiries`, `unassigned_enquiries`, `film_enquiries`, `open_leads`, `won_leads`, `overdue_follow_ups`, `active_proposals`, `conversions_count`, `by_status`, `by_type`, `by_service`, and `by_source`.
+- **In-App Notifications**: `PublicEnquirySubmissionService` dispatches `enquiry.received` / `enquiry.film_received` notifications via `AdminNotificationService::notifyByPermission('enquiries.view', ...)` linking staff straight to `/admin/enquiries/{id}`.

@@ -1,0 +1,7 @@
+# Administrator authorization
+
+Effective permission identifiers come from the administrator's current roles and current grants. No permission results are cached. Revoking a role or grant affects the next protected request. Unknown identifiers deny by default. The `admin.permission` Gate accepts Admin identities only and respects active status and the required second factor. `AdminPermission` supports any, all and role modes. `PagePolicy` demonstrates view, create, update, delete, restore, force-delete and publish as separate operations. Future modules must enforce record ownership and confidentiality in their own policies.
+
+`AdminAccess::change` is the server-side role/status mutation boundary reserved for future management. It locks the Super Administrator role and actor/target rows, forbids self-assignment, requires an eligible Super Administrator with role and administrator grants, rejects permissions exceeding the actor's own and audits the change. The transaction protects the last active Super Administrator. Future management routes must add recent-password confirmation and must use this boundary for status/grant changes. No administrator deletion or role/permission editing endpoint is exposed in this phase. Any future delete or role-deletion path must protect the invariant under the same lock. Privileged database operators can bypass application policies.
+
+React uses `useAdminPermissions` and `Can` for presentation only. Public responses never receive those lists.

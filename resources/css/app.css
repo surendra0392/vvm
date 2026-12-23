@@ -1,0 +1,760 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/montserrat/wght.css';
+@import '@fontsource-variable/montserrat/wght-italic.css';
+@import '@fontsource/poppins/latin-300.css';
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-600.css';
+@import '@fontsource/poppins/latin-700.css';
+
+/*
+ * Visual Vibe Media — Noir Gold Atelier Design Tokens & Cinematic CSS System
+ *
+ * Self-hosted Montserrat Variable (display) and Poppins (body/UI) are bundled locally
+ * via @fontsource for instant first paint and strict CSP compliance (font-src 'self').
+ */
+
+:root {
+    color-scheme: light;
+    --brand-gold: #d9b978;
+    --brand-obsidian: #0e0e0e;
+    --brand-ivory: #faf8f3;
+    --brand-graphite: #242424;
+    --brand-silver: #a6a6a6;
+    --brand-champagne: #e9d8b4;
+
+    /* Admin workspace (light Ivory foundation — strictly preserved intact) */
+    --background: var(--brand-ivory);
+    --foreground: var(--brand-obsidian);
+    --primary: #71511d;
+    --primary-foreground: var(--brand-ivory);
+    --secondary: var(--brand-champagne);
+    --secondary-foreground: var(--brand-obsidian);
+    --muted: #f1ede4;
+    --muted-foreground: #59554d;
+    --border: #d2c9b8;
+    --accent: var(--brand-champagne);
+    --accent-foreground: var(--brand-obsidian);
+    --card: #ffffff;
+    --card-foreground: var(--brand-obsidian);
+    --input: #807666;
+    --ring: #71511d;
+    --success: #166534;
+    --warning: #854d0e;
+    --error: #b91c1c;
+    --info: #1e40af;
+
+    /* Shared public layout & spacing tokens */
+    --public-container-standard: 82rem;
+    --public-container-wide: 94rem;
+    --public-container-narrow: 54rem;
+    --public-header-height: 5rem;
+    --public-header-height-compact: 4.5rem;
+    --public-header-height-mobile: 4.25rem;
+
+    --public-section-lg: clamp(4.5rem, 8vw, 9.5rem);
+    --public-section-md: clamp(3.5rem, 6vw, 7rem);
+    --public-section-sm: clamp(2.5rem, 4vw, 4.5rem);
+
+    /* Fluid public typography scale (editorial Montserrat Variable presence) */
+    --public-text-display: clamp(2.65rem, 5.2vw + 1rem, 6.5rem);
+    --public-text-hero: clamp(2.5rem, 4.3vw + 0.9rem, 5.4rem);
+    --public-text-page-title: clamp(2.3rem, 3.6vw + 0.8rem, 4.5rem);
+    --public-text-section: clamp(1.9rem, 2.7vw + 0.75rem, 3.75rem);
+    --public-text-subsection: clamp(1.4rem, 1.4vw + 0.75rem, 2.25rem);
+    --public-text-card: clamp(1.1875rem, 0.55vw + 0.98rem, 1.55rem);
+    --public-text-lead: clamp(1.0625rem, 0.35vw + 0.95rem, 1.25rem);
+
+    /* Motion design tokens */
+    --motion-micro: 180ms;
+    --motion-nav: 320ms;
+    --motion-reveal: 750ms;
+    --motion-stagger: 80ms;
+    --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-cinema: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Public Website — Unified Full Cinematic Dark Gallery (Noir Gold Atelier) */
+.theme-public {
+    color-scheme: dark;
+
+    --background: #0a0a0a;
+    --foreground: var(--brand-ivory);
+    --primary: var(--brand-gold);
+    --primary-foreground: var(--brand-obsidian);
+    --secondary: #181818;
+    --secondary-foreground: var(--brand-ivory);
+    --muted: #161616;
+    --muted-foreground: var(--brand-silver);
+    --border: rgba(250, 248, 243, 0.12);
+    --accent: var(--brand-champagne);
+    --accent-foreground: var(--brand-obsidian);
+    --card: #121212;
+    --card-foreground: var(--brand-ivory);
+    --input: rgba(250, 248, 243, 0.22);
+    --ring: var(--brand-gold);
+    --success: #86efac;
+    --warning: #fde047;
+    --error: #fca5a5;
+    --info: #93c5fd;
+
+    --public-bg-default: #0a0a0a;
+    --public-bg-elevated: #121212;
+    --public-bg-graphite: #161616;
+    --public-bg-light: #111110;
+    --public-bg-light-muted: #171614;
+    --public-bg-champagne: #15120c;
+
+    --public-text-primary: var(--brand-ivory);
+    --public-text-secondary: #ded8cc;
+    --public-text-muted: #b0aca4;
+    --public-text-inverse: var(--brand-obsidian);
+    --public-text-inverse-muted: #59554d;
+    --public-text-accent: var(--brand-gold);
+    --public-text-accent-light: var(--brand-gold);
+
+    --public-border-default: rgba(217, 185, 120, 0.24);
+    --public-border-subtle: rgba(250, 248, 243, 0.1);
+    --public-border-strong: rgba(217, 185, 120, 0.56);
+    --public-border-light: rgba(217, 185, 120, 0.18);
+
+    --public-action-primary: var(--brand-gold);
+    --public-action-primary-hover: #e9cfa0;
+    --public-action-primary-active: #c4a362;
+    --public-action-primary-fg: var(--brand-obsidian);
+
+    background-color: #0a0a0a;
+    color: var(--brand-ivory);
+}
+
+/*
+ * Inside the public Cinematic Dark Gallery, keep legacy `light` and `champagne`
+ * CMS section scopes visually cohesive (Deep Studio Charcoal & Burnished Obsidian-Gold)
+ * with high-contrast Ivory/Gold ink — never jarring white band breaks.
+ * Admin workspace stays untouched on `:root`.
+ */
+.theme-public .public-surface-light {
+    color-scheme: dark;
+    --background: #11100f;
+    --foreground: var(--brand-ivory);
+    --primary: var(--brand-gold);
+    --primary-foreground: var(--brand-obsidian);
+    --secondary: #1a1917;
+    --secondary-foreground: var(--brand-ivory);
+    --muted: #1a1917;
+    --muted-foreground: #b5b0a6;
+    --border: rgba(217, 185, 120, 0.16);
+    --card: #151412;
+    --card-foreground: var(--brand-ivory);
+    --input: rgba(250, 248, 243, 0.2);
+    --ring: var(--brand-gold);
+    --error: #fca5a5;
+    --success: #86efac;
+}
+
+.theme-public .public-surface-champagne {
+    color-scheme: dark;
+    --background: #14110b;
+    --foreground: var(--brand-ivory);
+    --primary: var(--brand-gold);
+    --primary-foreground: var(--brand-obsidian);
+    --muted-foreground: #d8d0c0;
+    --border: rgba(217, 185, 120, 0.34);
+    --ring: var(--brand-gold);
+}
+
+@theme inline {
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --font-display:
+        'Montserrat Variable', 'Montserrat', ui-sans-serif, system-ui,
+        sans-serif;
+    --color-gold: var(--brand-gold);
+    --color-obsidian: var(--brand-obsidian);
+    --color-ivory: var(--brand-ivory);
+    --color-graphite: var(--brand-graphite);
+    --color-silver: var(--brand-silver);
+    --color-champagne: var(--brand-champagne);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-border: var(--border);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-error: var(--error);
+    --color-destructive: var(--error);
+    --color-destructive-foreground: var(--background);
+    --color-info: var(--info);
+}
+
+@theme {
+    --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+    --default-transition-duration: 250ms;
+}
+
+@layer base {
+    html {
+        scroll-padding-top: var(--public-header-height-compact);
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-background font-sans text-foreground;
+    }
+
+    /* Prevent bright overscroll bounce flashes on public Noir Gold pages */
+    body:has(.theme-public) {
+        background-color: #0a0a0a;
+        color: #faf8f3;
+    }
+
+    ::selection {
+        background: rgba(217, 185, 120, 0.32);
+        color: #faf8f3;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 3px;
+    }
+}
+
+/* Custom Magnetic Cursor — active strictly on fine-pointer non-reduced public desktop */
+@media (hover: hover) and (pointer: fine) {
+    html.vvm-cursor-enabled .theme-public,
+    html.vvm-cursor-enabled .theme-public a,
+    html.vvm-cursor-enabled .theme-public button,
+    html.vvm-cursor-enabled .theme-public [role='button'],
+    html.vvm-cursor-enabled .theme-public [data-cursor] {
+        cursor: none !important;
+    }
+
+    html.vvm-cursor-enabled .theme-public input,
+    html.vvm-cursor-enabled .theme-public textarea,
+    html.vvm-cursor-enabled .theme-public select {
+        cursor: text !important;
+    }
+}
+
+/* Public fluid typography utility helpers */
+.public-type-display {
+    font-family: var(--font-display);
+    font-size: var(--public-text-display);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+
+.public-type-hero {
+    font-family: var(--font-display);
+    font-size: var(--public-text-hero);
+    line-height: 1.03;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+
+.public-type-page-title {
+    font-family: var(--font-display);
+    font-size: var(--public-text-page-title);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+
+.public-type-section {
+    font-family: var(--font-display);
+    font-size: var(--public-text-section);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+
+.public-type-subsection {
+    font-family: var(--font-display);
+    font-size: var(--public-text-subsection);
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+}
+
+.public-type-card {
+    font-family: var(--font-display);
+    font-size: var(--public-text-card);
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+}
+
+.public-type-lead {
+    font-size: var(--public-text-lead);
+    line-height: 1.7;
+}
+
+/* Outlined Editorial Ghost Typography */
+.vvm-text-stroke {
+    color: rgba(217, 185, 120, 0.24);
+    transition: color 450ms var(--ease-cinema);
+}
+
+.vvm-text-stroke-subtle {
+    color: rgba(233, 216, 180, 0.085);
+}
+
+.vvm-text-gold-foil {
+    background: linear-gradient(
+        118deg,
+        #c8a45f 0%,
+        #f3e4bf 34%,
+        #d9b978 62%,
+        #f0dca9 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-bottom: 0.06em;
+}
+
+/* Controlled Studio Atmosphere Textures (Obsidian / Graphite / Gold Horizon) */
+.public-bg-champagne-satin {
+    background:
+        radial-gradient(
+            90% 130% at 50% 0%,
+            rgba(217, 185, 120, 0.22) 0%,
+            rgba(217, 185, 120, 0.06) 42%,
+            rgba(12, 11, 9, 0.96) 80%
+        ),
+        linear-gradient(180deg, #17130b 0%, #0b0a08 100%);
+}
+
+.public-bg-graphite-atmosphere {
+    background:
+        radial-gradient(
+            95% 70% at 85% 0%,
+            rgba(217, 185, 120, 0.11) 0%,
+            rgba(22, 22, 22, 0.92) 52%,
+            #0e0e0e 100%
+        ),
+        radial-gradient(
+            70% 60% at 5% 95%,
+            rgba(233, 216, 180, 0.06) 0%,
+            transparent 65%
+        );
+}
+
+.public-bg-obsidian-matte {
+    background:
+        radial-gradient(
+            85% 65% at 18% 0%,
+            rgba(217, 185, 120, 0.1) 0%,
+            rgba(10, 10, 10, 0.94) 68%
+        ),
+        #0a0a0a;
+}
+
+.public-bg-charcoal-studio {
+    background:
+        radial-gradient(
+            80% 75% at 90% 50%,
+            rgba(217, 185, 120, 0.065) 0%,
+            transparent 65%
+        ),
+        linear-gradient(180deg, #11100f 0%, #0d0d0c 100%);
+}
+
+/* Fixed subtle cinema film-grain overlay (CSP-safe data SVG) */
+.vvm-film-grain {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 220px 220px;
+}
+
+/* Architectural subtle blueprint grid texture for dark studio sections */
+.vvm-atelier-grid {
+    background-image:
+        linear-gradient(rgba(217, 185, 120, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(217, 185, 120, 0.04) 1px, transparent 1px);
+    background-size: 88px 88px;
+}
+
+/* Live Cursor-Tracking Specular Spotlight Card (driven by --mx / --my CSS vars) */
+.vvm-spotlight-card {
+    position: relative;
+    overflow: hidden;
+    --mx: 50%;
+    --my: 50%;
+    --spot-opacity: 0;
+}
+
+.vvm-spotlight-card::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: var(--spot-opacity);
+    transition: opacity 380ms var(--ease-editorial);
+    background: radial-gradient(
+        480px circle at var(--mx) var(--my),
+        rgba(217, 185, 120, 0.14),
+        transparent 58%
+    );
+}
+
+.vvm-spotlight-card::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 1px;
+    opacity: var(--spot-opacity);
+    transition: opacity 380ms var(--ease-editorial);
+    background: radial-gradient(
+        340px circle at var(--mx) var(--my),
+        rgba(233, 216, 180, 0.65),
+        rgba(217, 185, 120, 0.14) 40%,
+        transparent 72%
+    );
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+.vvm-spotlight-card:hover {
+    --spot-opacity: 1;
+}
+
+/* Diagonal Metallic Champagne Sheen Sweep on Media Hover */
+.vvm-sheen {
+    position: relative;
+    overflow: hidden;
+}
+
+.vvm-sheen::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: -30% auto -30% -60%;
+    width: 48%;
+    transform: skewX(-22deg) translateX(0);
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(233, 216, 180, 0.16) 50%,
+        transparent 100%
+    );
+    opacity: 0;
+    transition:
+        transform 820ms var(--ease-cinema),
+        opacity 320ms ease;
+    z-index: 4;
+}
+
+.group:hover .vvm-sheen::after,
+.vvm-sheen:hover::after {
+    opacity: 1;
+    transform: skewX(-22deg) translateX(460%);
+}
+
+/* Liquid Gold Horizon Hairline */
+.vvm-gold-beam {
+    position: relative;
+}
+
+.vvm-gold-beam::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(217, 185, 120, 0.18) 18%,
+        rgba(233, 216, 180, 0.65) 50%,
+        rgba(217, 185, 120, 0.18) 82%,
+        transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: vvm-shimmer-line 7s ease-in-out infinite;
+    z-index: 15;
+}
+
+/* Subtle Architectural Corner Reticle */
+.vvm-reticle {
+    position: relative;
+}
+
+.vvm-reticle-corner {
+    pointer-events: none;
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: rgba(217, 185, 120, 0.65);
+    transition:
+        width 360ms var(--ease-cinema),
+        height 360ms var(--ease-cinema),
+        border-color 360ms var(--ease-cinema),
+        opacity 360ms var(--ease-cinema);
+}
+
+.group:hover .vvm-reticle-corner {
+    width: 24px;
+    height: 24px;
+    border-color: rgba(233, 216, 180, 0.95);
+}
+
+/* Animated Link Underline Draw */
+.vvm-link-underline {
+    position: relative;
+    display: inline-block;
+}
+
+.vvm-link-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 380ms var(--ease-cinema);
+}
+
+.vvm-link-underline:hover::after,
+.group:hover .vvm-link-underline::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+}
+
+/* CSS 3D Depth Helpers */
+.vvm-3d-stage {
+    perspective: 1200px;
+}
+
+.vvm-3d-preserve {
+    transform-style: preserve-3d;
+}
+
+.vvm-3d-depth-1 {
+    transform: translateZ(24px);
+}
+
+.vvm-3d-depth-2 {
+    transform: translateZ(46px);
+}
+
+.vvm-emblem-3d {
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+@keyframes vvm-crest-float {
+    0%,
+    100% {
+        transform: perspective(1100px) rotateY(-12deg) rotateX(4deg)
+            translate3d(0, 0, 0);
+    }
+
+    50% {
+        transform: perspective(1100px) rotateY(8deg) rotateX(-3deg)
+            translate3d(0, -10px, 12px);
+    }
+}
+
+.vvm-crest-float {
+    animation: vvm-crest-float 11s ease-in-out infinite;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+/* Kinetic Infinite Editorial Marquee */
+@keyframes vvm-marquee-scroll {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+.vvm-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: vvm-marquee-scroll 34s linear infinite;
+    will-change: transform;
+}
+
+.vvm-marquee-container:hover .vvm-marquee-track {
+    animation-play-state: paused;
+}
+
+/* Slow Cinema Keyframes */
+@keyframes vvm-shimmer-line {
+    0%,
+    100% {
+        background-position: 0% 50%;
+        opacity: 0.72;
+    }
+
+    50% {
+        background-position: 100% 50%;
+        opacity: 1;
+    }
+}
+
+@keyframes vvm-ken-burns {
+    from {
+        transform: scale(1) translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: scale(1.065) translate3d(-0.8%, -0.6%, 0);
+    }
+}
+
+.vvm-ken-burns {
+    animation: vvm-ken-burns 12s ease-out both;
+    will-change: transform;
+}
+
+@keyframes vvm-float-slow {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) rotateX(12deg) rotateZ(0deg);
+    }
+
+    50% {
+        transform: translate3d(0, -12px, 0) rotateX(18deg) rotateZ(4deg);
+    }
+}
+
+.vvm-float-slow {
+    animation: vvm-float-slow 8s ease-in-out infinite;
+}
+
+@keyframes vvm-scroll-cue {
+    0% {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    40% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+}
+
+.vvm-scroll-cue-line {
+    animation: vvm-scroll-cue 2.2s var(--ease-cinema) infinite;
+}
+
+@keyframes public-hero-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.public-hero-slide-enter {
+    animation: public-hero-fade-in 750ms var(--ease-cinema) both;
+}
+
+@keyframes public-hero-progress {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.public-hero-progress-fill {
+    transform-origin: left center;
+    animation-name: public-hero-progress;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+@keyframes vvm-pulse-dot {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.65);
+        opacity: 0.4;
+    }
+}
+
+.vvm-pulse-dot {
+    animation: vvm-pulse-dot 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html,
+    body,
+    [data-scroll-container] {
+        scroll-behavior: auto !important;
+    }
+
+    .public-hero-slide-enter,
+    .public-hero-progress-fill,
+    .vvm-marquee-track,
+    .vvm-ken-burns,
+    .vvm-float-slow,
+    .vvm-crest-float,
+    .vvm-scroll-cue-line,
+    .vvm-pulse-dot,
+    .vvm-gold-beam::before,
+    [data-cinematic-scene] [data-motion-animate] {
+        animation: none !important;
+        transition-property:
+            opacity, color, background-color, border-color !important;
+        transition-duration: 0.01ms !important;
+        transform: none !important;
+    }
+
+    [data-hero-parallax],
+    [data-parallax-media] {
+        transform: none !important;
+    }
+
+    .vvm-sheen::after {
+        display: none !important;
+    }
+}

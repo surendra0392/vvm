@@ -1,0 +1,16 @@
+# Film Promotion Enquiry Form & Confidentiality Architecture (Phase 09O)
+
+## Purpose & Target Visitors
+Designed for production houses, filmmakers, film producers, entertainment marketing teams, and film publicity coordinators arriving from `/film-promotions`, Homepage Film Spotlight, or `/contact?type=film_promotion`. Reuses the existing `Enquiry` + `FilmEnquiryDetail` 1:1 architecture (`film_enquiry_details`) with zero separate CRM tables.
+
+## Supported Film Enquiry Fields
+- **Contact Information**: Contact Person Name, Email Address, Phone / WhatsApp Number (at least one required), Production House / Organization, Role / Designation, Preferred Contact Method.
+- **Film Project Metadata**: Film Title or Working Title (optional if confidential), Production House / Banner, Primary Film Language (`telugu`, `hindi`, `tamil`, `kannada`, `malayalam`, `english`, `multiple_languages`, `other`, `not_decided`), Genre, Current Film Production Status (`pre_production`, `in_production`, `post_production`, `ready_for_release`, `released`, `not_disclosed`), Release Type (`theatrical_release`, `streaming_ott`, `festival_release`, `multiple_channels`, `not_decided`, `other`), Expected or Actual Release Date, Target Promotional Start Date, Target Audience / Market.
+- **Three-Stage Promotional Alignment**: Multi-select aligned with `App\Enums\CampaignStage` (`pre_release`, `theatrical_release`, `post_release`) plus `full_lifecycle` and `not_sure`. Because `film_enquiry_details.current_campaign_stage` carries a MySQL CHECK constraint allowing only the 3 `CampaignStage` values or `NULL`, `selected_stages` stores full array selections in JSON while `current_campaign_stage` stores a matching single `CampaignStage` enum value (or `NULL` when multi-stage/`not_sure`).
+- **Grouped Promotional Deliverables**: Pre-release (`film_promotion_strategy`..`influencer_campaign_planning`), Theatrical release (`theatrical_release_campaigns`..`media_publicity`), Post-release (`continued_digital_promotions`..`campaign_reporting`), and Cross-stage (`meme_marketing`, `creative_designing_branding`, `video_production_content`, `public_relations_promotions`, `performance_marketing`, `social_media_communication`, `other_requirements`).
+- **Indicative Campaign Budget (INR)**: 7 non-overlapping ranges from `Under ₹50,000` (`under_50k`) to `₹10,00,000 and above` (`1000k_plus`) plus `Not Decided / Discuss With Us`.
+
+## Validation & Privacy Safeguards
+- **Date flexibility**: Past release dates are explicitly accepted (`nullable|date` with no `after:today` restriction) so post-release theatrical or OTT enquiries never fail validation.
+- **Zero auto-publication**: Submitting a film enquiry creates one `Enquiry` + one `FilmEnquiryDetail` inside the CRM and **never** creates a `FilmCampaign` record publicly. Draft `FilmCampaign` conversion happens only manually inside authenticated admin (`enquiries.convert`).
+- **Confidentiality across emails, URLs & browser storage**: `EnquiryForm` does not persist film details to `localStorage`; `/contact/thank-you` never renders film titles or briefs; and neither customer acknowledgement emails nor admin email subjects contain confidential film titles or message bodies.

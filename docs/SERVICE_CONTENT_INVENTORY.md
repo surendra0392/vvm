@@ -1,0 +1,15 @@
+# Service Content Inventory (Phase 09L)
+
+All capability, deliverable, working-process, hero, SEO, and FAQ drafts below are seeded idempotently via [`PublicCatalogSeeder`](file:///d:/Herd/vvm/database/seeders/PublicCatalogSeeder.php) from [`PublicCatalogData`](file:///d:/Herd/vvm/database/seeders/Support/PublicCatalogData.php) into working drafts **without altering published revisions or overwriting existing administrator edits**.
+
+| # | Service Name | Slug | Template Key | Hero Headline (Proposed Draft) | Differentiating Positioning & Approval Status |
+| --- | --- | --- | --- | --- | --- |
+| 01 | Digital Marketing | `digital-marketing` | `editorial-strategy` | Connect With the Right Audience. Build Meaningful Visibility. | Focuses on organic digital strategy, content planning, social & SEO; clearly separated from paid media. Draft awaiting content approval. |
+| 02 | Influencer Marketing | `influencer-marketing` | `creator-studio` | Authentic Voices. Meaningful Brand Connections. | Focuses on creator vetting, briefing & collaborations; no invented influencers or celebrity claims. Draft awaiting content approval. |
+| 03 | Film & Entertainment Promotions | `film-entertainment-promotions` | Dedicated (`Phase 09N`) | Dedicated `/film-promotions` exception | Preserved intact; excluded from `/services/{slug}` duplicate detail rendering. |
+| 04 | Video Production & Content Creation | `video-production-content-creation` | `creator-studio` | Powerful Stories. Unforgettable Visuals. | Concept-to-delivery brand, product, corporate & social video; no invented showreels/equipment lists. Draft awaiting content approval. |
+| 05 | Creative Designing & Branding | `creative-designing-branding` | `brand-atelier` | Give Your Brand a Distinctive Visual Identity. | Brand identity systems, typography/color systems, guidelines & print/digital collateral. Draft awaiting content approval. |
+| 06 | Performance Marketing | `performance-marketing` | `editorial-strategy` | Strategy Driven by Data. Campaigns Built Around Objectives. | Paid search & social media, testing & tracking hygiene; zero guaranteed ROAS claims. Draft awaiting content approval. |
+| 07 | Podcast & Media Production | `podcast-media-production` | `creator-studio` | Conversations That Matter. Content That Connects. | Podcast formats, episode planning, production coordination & clip extraction; no unverified studio claims. Draft awaiting content approval. |
+| 08 | Public Relations & Promotions | `public-relations-promotions` | `communications-desk` | Build Visibility. Communicate With Purpose. | External launches, press kits, outreach coordination & coverage summaries; zero guaranteed press claims. Draft awaiting content approval. |
+| 09 | N-HOUSE PR & PUBLIC RELATIONS | `n-house-pr-public-relations` | `communications-desk` | Consistent Communication. A Connected Brand Voice. | Retained brand voice, leadership messaging & internal-to-external coordination (uses executive table artwork, distinct from PR events). Exact name preserved. Draft awaiting content approval. |

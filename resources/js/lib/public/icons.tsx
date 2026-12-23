@@ -1,0 +1,161 @@
+import {
+    Activity,
+    AlertCircle,
+    Award,
+    BarChart3,
+    BookOpen,
+    Briefcase,
+    Building2,
+    Calendar,
+    Camera,
+    Check,
+    CheckCircle2,
+    Clapperboard,
+    ClipboardCheck,
+    Clock,
+    Compass,
+    ExternalLink,
+    Eye,
+    FileText,
+    Film,
+    GitMerge,
+    Globe,
+    Handshake,
+    Image,
+    Layers,
+    LayoutGrid,
+    Lightbulb,
+    ListChecks,
+    Lock,
+    Mail,
+    MapPin,
+    Megaphone,
+    MessageSquareText,
+    Mic,
+    Package,
+    Palette,
+    PenTool,
+    Pentagon,
+    Phone,
+    PieChart,
+    Play,
+    Radio,
+    Rocket,
+    Scissors,
+    Search,
+    Send,
+    Share2,
+    ShieldCheck,
+    ShoppingBag,
+    SlidersHorizontal,
+    Smartphone,
+    Sparkles,
+    Star,
+    Target,
+    TrendingUp,
+    Type,
+    UserCheck,
+    Users,
+    Utensils,
+    Video,
+    Zap,
+    type LucideIcon,
+} from 'lucide-react';
+
+const ICON_REGISTRY: Record<string, LucideIcon> = {
+    activity: Activity,
+    'alert-circle': AlertCircle,
+    award: Award,
+    'bar-chart': BarChart3,
+    'bar-chart-3': BarChart3,
+    'book-open': BookOpen,
+    briefcase: Briefcase,
+    'building-2': Building2,
+    calendar: Calendar,
+    camera: Camera,
+    'chart-pie': PieChart,
+    check: Check,
+    'check-circle': CheckCircle2,
+    'check-circle-2': CheckCircle2,
+    'circle-alert': AlertCircle,
+    'circle-check': CheckCircle2,
+    clapperboard: Clapperboard,
+    'clipboard-check': ClipboardCheck,
+    clock: Clock,
+    compass: Compass,
+    'external-link': ExternalLink,
+    eye: Eye,
+    'file-text': FileText,
+    film: Film,
+    'git-merge': GitMerge,
+    globe: Globe,
+    handshake: Handshake,
+    image: Image,
+    layers: Layers,
+    'layout-grid': LayoutGrid,
+    lightbulb: Lightbulb,
+    'list-checks': ListChecks,
+    lock: Lock,
+    mail: Mail,
+    'map-pin': MapPin,
+    megaphone: Megaphone,
+    'message-square-text': MessageSquareText,
+    mic: Mic,
+    package: Package,
+    palette: Palette,
+    'pen-tool': PenTool,
+    pentagon: Pentagon,
+    phone: Phone,
+    'pie-chart': PieChart,
+    play: Play,
+    radio: Radio,
+    rocket: Rocket,
+    scissors: Scissors,
+    search: Search,
+    send: Send,
+    share: Share2,
+    'share-2': Share2,
+    'shield-check': ShieldCheck,
+    'shopping-bag': ShoppingBag,
+    'sliders-horizontal': SlidersHorizontal,
+    smartphone: Smartphone,
+    sparkles: Sparkles,
+    star: Star,
+    target: Target,
+    'trending-up': TrendingUp,
+    type: Type,
+    'user-check': UserCheck,
+    users: Users,
+    utensils: Utensils,
+    video: Video,
+    zap: Zap,
+};
+
+export function PublicIcon({
+    name,
+    className = 'h-5 w-5',
+    strokeWidth = 1.6,
+}: {
+    name?: string | null;
+    className?: string;
+    strokeWidth?: number;
+}) {
+    if (!name) {
+        return null;
+    }
+
+    const normalized = name.toLowerCase().trim();
+    if (!normalized) {
+        return null;
+    }
+
+    const IconComponent = ICON_REGISTRY[normalized] ?? Sparkles;
+
+    return (
+        <IconComponent
+            className={className}
+            strokeWidth={strokeWidth}
+            aria-hidden="true"
+        />
+    );
+}
