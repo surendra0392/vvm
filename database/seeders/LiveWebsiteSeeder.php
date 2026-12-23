@@ -19,6 +19,7 @@ use App\Support\ContentTargets;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Artisan;
+use Throwable;
 
 /**
  * Idempotently imports physical website media (when available on disk), exposes
@@ -218,7 +219,8 @@ class LiveWebsiteSeeder extends Seeder
 
     private function importMissingPhysicalAssets(): void
     {
-        $hasMissingOriginals = MediaAsset::query()
+        $hasMissingPublicOriginals = MediaAsset::query()
+            ->whereIn('asset_key', self::PUBLIC_ASSET_KEYS)
             ->get()
             ->contains(function (MediaAsset $asset): bool {
                 $original = $asset->getFirstMedia('original');
@@ -226,25 +228,72 @@ class LiveWebsiteSeeder extends Seeder
                 return $original === null || ! is_file($original->getPath());
             });
 
-        if (! $hasMissingOriginals) {
+        $hasMissingAnyOriginals = $hasMissingPublicOriginals || MediaAsset::query()
+            ->get()
+            ->contains(function (MediaAsset $asset): bool {
+                $original = $asset->getFirstMedia('original');
+
+                return $original === null || ! is_file($original->getPath());
+            });
+
+        if (! $hasMissingAnyOriginals) {
             return;
         }
 
-        $exitCode = Artisan::call('media:import-website-assets', ['--no-interaction' => true]);
-        if ($exitCode !== 0 && $this->command !== null) {
-            $this->command->warn('Some physical website assets could not be imported automatically. Set VVM_SOURCE_ASSETS_PATH and rerun php artisan media:import-website-assets if files are stored elsewhere.');
-        }
+        Artisan::call('media:import-website-assets', ['--no-interaction' => true]);
     }
 
     private function publishApprovedMediaAssets(MediaService $mediaService): void
     {
+        $privateDisk = (string) config('site.private_media_disk', 'local');
+        $bundledWebpDir = storage_path('app/design-assets/website-webp');
+
         $assets = MediaAsset::query()
             ->whereIn('asset_key', self::PUBLIC_ASSET_KEYS)
             ->get();
 
         foreach ($assets as $asset) {
             $original = $asset->getFirstMedia('original');
-            if ($original === null || ! is_file($original->getPath())) {
+            $hasOriginalFile = $original !== null && is_file($original->getPath());
+
+            if (! $hasOriginalFile) {
+                $bundledPath = $bundledWebpDir.DIRECTORY_SEPARATOR.$asset->asset_key.'.webp';
+                if (! is_file($bundledPath)) {
+                    continue;
+                }
+
+                try {
+                    $dimensions = @getimagesize($bundledPath);
+                    $asset->clearMediaCollection('original');
+                    $asset->addMedia($bundledPath)
+                        ->preservingOriginal()
+                        ->usingFileName($asset->asset_key.'.webp')
+                        ->toMediaCollection('original', $privateDisk);
+
+                    $asset->update([
+                        'mime_type' => 'image/webp',
+                        'width' => is_array($dimensions) ? $dimensions[0] : $asset->width,
+                        'height' => is_array($dimensions) ? $dimensions[1] : $asset->height,
+                        'file_size' => (int) filesize($bundledPath),
+                        'checksum' => (string) hash_file('sha256', $bundledPath),
+                        'visibility' => Visibility::Public,
+                        'asset_status' => AssetStatus::Active,
+                        'conversion_status' => 'ready',
+                        'conversion_error' => null,
+                    ]);
+
+                    $asset->unsetRelation('media');
+                    $mediaService->publishDeliveryCopy($asset);
+                } catch (Throwable $e) {
+                    $asset->update([
+                        'conversion_status' => 'failed',
+                        'conversion_error' => substr($e->getMessage(), 0, 500),
+                    ]);
+                    if ($this->command !== null) {
+                        $this->command->warn("Failed importing bundled WebP for {$asset->asset_key}: {$e->getMessage()}");
+                    }
+                }
+
                 continue;
             }
 

@@ -6,4 +6,7 @@ design-assets/*
 !design-assets/website/
 design-assets/website/*
 !design-assets/website/manifest.json
+!design-assets/website-webp/
+design-assets/website-webp/*
+!design-assets/website-webp/*.webp
 !.gitignore
